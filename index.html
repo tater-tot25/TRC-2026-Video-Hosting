@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Lossless Video</title>
+<style>
+  :root {
+    --bg: #fafaf8;
+    --text: #1d1d1b;
+    --muted: #66665f;
+    --line: #dcdcd4;
+    --link: #1a56b0;
+    color-scheme: light dark;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17181a;
+      --text: #ececE8;
+      --muted: #9a9a92;
+      --line: #34363a;
+      --link: #7db0ff;
+    }
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 3rem 1.25rem 4rem;
+  }
+  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
+  p { margin: 0 0 1.25rem; max-width: 60ch; }
+  .muted { color: var(--muted); font-size: .95rem; }
+  video {
+    display: block;
+    width: 100%;
+    background: #000;
+    border: 1px solid var(--line);
+  }
+  a { color: var(--link); }
+  .links { margin-top: 1rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>My Lossless Video</h1>
+  <p>A short description of what this video is. Edit this line.</p>
+
+  <!-- 1. Replace VIDEO_URL_HERE with your hosted .webm link -->
+  <video controls preload="metadata" playsinline>
+    <source src="VIDEO_URL_HERE" type="video/webm">
+    Your browser can't play this video. Use the download link below.
+  </video>
+
+  <p class="links muted">
+    <a href="VIDEO_URL_HERE" download>Download the lossless file</a>
+    &nbsp;&mdash;&nbsp; the file is large and needs a fast connection to stream smoothly.
+  </p>
+</main>
+</body>
+</html>
