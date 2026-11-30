@@ -1,74 +1,245 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRC 2026 Submission - Andrew Tate</title>
+
 <style>
   :root {
-    --bg: #fafaf8;
-    --text: #1d1d1b;
-    --muted: #66665f;
-    --line: #dcdcd4;
-    --link: #1a56b0;
-    color-scheme: light dark;
+    --bg: #111310;
+    --surface: #191c18;
+    --text: #e9e7dc;
+    --muted: #a09f91;
+    --line: #34382f;
+    --accent: #c5b58a;
+    --accent-soft: rgba(197, 181, 138, 0.12);
   }
-  @media (prefers-color-scheme: dark) {
-    :root {
-      --bg: #17181a;
-      --text: #ececE8;
-      --muted: #9a9a92;
-      --line: #34363a;
-      --link: #7db0ff;
-    }
+
+  * {
+    box-sizing: border-box;
   }
+
   body {
     margin: 0;
     background: var(--bg);
     color: var(--text);
-    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif;
+    font: 16px/1.75 system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
   }
+
   main {
-    max-width: 960px;
+    max-width: 1100px;
     margin: 0 auto;
-    padding: 3rem 1.25rem 4rem;
+    padding: 5rem 2rem 6rem;
   }
-  h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 .5rem; }
-  p { margin: 0 0 1.25rem; max-width: 60ch; }
-  .muted { color: var(--muted); font-size: .95rem; }
-  video {
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 1.5rem;
+    color: var(--accent);
+    font-size: 0.75rem;
+    font-weight: 650;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 28px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 550;
+    letter-spacing: -0.065em;
+    line-height: 1.05;
+  }
+
+  .subtitle {
+    margin: 1rem 0 2.75rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    letter-spacing: 0.04em;
+  }
+
+  .video-container {
+    position: relative;
+    overflow: hidden;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #050605;
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
+  }
+
+  .video-container iframe {
     display: block;
     width: 100%;
-    background: #000;
-    border: 1px solid var(--line);
+    height: 100%;
+    border: 0;
   }
-  a { color: var(--link); }
-  .links { margin-top: 1rem; }
+
+  .content {
+    display: grid;
+    grid-template-columns: 150px minmax(0, 1fr);
+    gap: 3rem;
+    margin-top: 3.5rem;
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--line);
+  }
+
+  .section-label {
+    padding-top: 0.3rem;
+    color: var(--accent);
+    font-size: 0.7rem;
+    font-weight: 650;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .description {
+    max-width: 720px;
+    color: #c7c6ba;
+    font-size: 1rem;
+    line-height: 1.9;
+  }
+
+  .description p {
+    margin: 0;
+  }
+
+  .links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    padding: 1.5rem 1.75rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
+  a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid rgba(197, 181, 138, 0.45);
+    transition: color 180ms ease, border-color 180ms ease;
+  }
+
+  a:hover {
+    color: #f0dfb2;
+    border-color: #f0dfb2;
+  }
+
+  .links a {
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  .links span {
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+
+  footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-top: 5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--line);
+    color: #77796e;
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 650px) {
+    main {
+      padding: 3rem 1.25rem 4rem;
+    }
+
+    .content {
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+      margin-top: 2.5rem;
+      padding-top: 1.75rem;
+    }
+
+    .description {
+      font-size: 0.95rem;
+    }
+
+    .links {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 0.5rem;
+      padding: 1.25rem;
+    }
+
+    footer {
+      flex-direction: column;
+      margin-top: 3rem;
+    }
+  }
 </style>
 </head>
+
 <body>
 <main>
-  <h1>TRC 2026 - TEST VIDEO</h1>
-  <p>My submission this year is a whole video game, where you play as a walking teapot trying to get to the top
-  of a platforming section with your friends. The game is built on a almost entirely custom rendering pipeline, the 
-  exception being that I am using dx12 for BLAS and TLAS construction and ray query. Some highlights from the renderer
-  include the material model which is  aCook–Torrance BRDF with GGX microfacet sampling, metallic and roughness controls, 
-  Fresnel reflections, and normal mapping. It also has thin film in the form of a Spectral approximation of interference effects for materials 
-  such as soap bubbles, with adjustable film thickness, IOR, and masking. This isn't pathtraced, it is raytraced with monte carlo global
-  illumination. This is partially because I need a little bit of noise to achieve a specific look. The renderer's style is based
-  off of 90s pre-rendered video games (Think myst or og fallout characters). The framebuffer is compressed to 600 colors and 
-  dithered with a floyd-bayer matrix. I used OIDN primarily for realtime denoising, though there is also an option to use Optix
-  for Nvidia Cards. The result is a delightful 90s themed look with some impressive tech and materials to back it up.</p>
 
-  <video controls preload="metadata" playsinline>
-    <source src="https://www.youtube.com/watch?v=sL7RNUSgofg" type="video/webm">
-    Your browser can't play this video. Use the download link below.
-  </video>
+  <div class="eyebrow">TRC 2026 · Submission</div>
 
-  <p class="links muted">
+  <h1>TRC 2026<br>Test Video</h1>
+
+  <p class="subtitle">Andrew Tate &nbsp; / &nbsp; Interactive Game & Rendering Technology</p>
+
+  <div class="video-container">
+    <iframe
+      src="https://www.youtube.com/embed/sL7RNUSgofg"
+      title="TRC 2026 Test Video"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin"
+      allowfullscreen>
+    </iframe>
+  </div>
+
+  <section class="content">
+    <div class="section-label">About the project</div>
+
+    <div class="description">
+      <p>My submission this year is a whole video game, where you play as a walking teapot trying to get to the top
+      of a platforming section with your friends. The game is built on a almost entirely custom rendering pipeline, the 
+      exception being that I am using dx12 for BLAS and TLAS construction and ray query. Some highlights from the renderer
+      include the material model which is  aCook–Torrance BRDF with GGX microfacet sampling, metallic and roughness controls, 
+      Fresnel reflections, and normal mapping. It also has thin film in the form of a Spectral approximation of interference effects for materials 
+      such as soap bubbles, with adjustable film thickness, IOR, and masking. This isn't pathtraced, it is raytraced with monte carlo global
+      illumination. This is partially because I need a little bit of noise to achieve a specific look. The renderer's style is based
+      off of 90s pre-rendered video games (Think myst or og fallout characters). The framebuffer is compressed to 600 colors and 
+      dithered with a floyd-bayer matrix. I used OIDN primarily for realtime denoising, though there is also an option to use Optix
+      for Nvidia Cards. The result is a delightful 90s themed look with some impressive tech and materials to back it up.</p>
+    </div>
+  </section>
+
+  <div class="links">
     <a href="VIDEO_URL_HERE" download>Download the lossless file</a>
-    &nbsp;&mdash;&nbsp; the file is large and needs a fast connection to stream smoothly.
-  </p>
+    <span>— the file is large and needs a fast connection to stream smoothly.</span>
+  </div>
+
+  <footer>
+    <span>TRC 2026 Submission</span>
+    <span>Andrew Tate</span>
+  </footer>
+
 </main>
 </body>
 </html>
