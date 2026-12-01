@@ -35,12 +35,12 @@
 
   .header {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 260px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     align-items: end;
     gap: 3rem;
     max-width: 1100px;
     margin: 0 auto 2.75rem;
-}
+  }
 
   .header-text {
     min-width: 0;
@@ -81,7 +81,8 @@
   }
 
   .thumbnail-image {
-    margin-bottom: 0.3rem;
+    margin: 0 0 0.3rem;
+    width: 100%;
   }
 
   .thumbnail-image img {
@@ -144,15 +145,22 @@
 
   .links {
     display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 1rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
     max-width: 1100px;
     margin: 2.5rem auto 0;
     padding: 1.5rem 1.75rem;
     background: var(--surface);
     border: 1px solid var(--line);
     border-radius: 4px;
+  }
+
+  .link-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
 
   a {
@@ -227,10 +235,14 @@
     }
 
     .links {
-      align-items: flex-start;
-      flex-direction: column;
-      gap: 0.5rem;
+      gap: 1rem;
       padding: 1.25rem;
+    }
+
+    .link-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.25rem;
     }
 
     footer {
@@ -295,8 +307,14 @@
   </section>
 
   <div class="links">
-    <a href="https://pub-f216bb7db82b4870ac8c4d4353c0e6cb.r2.dev/woundUpTrailer.mp4" download>Download the lossless file</a>
-    <span>— the file is large and needs a fast connection to stream smoothly.</span>
+    <div class="link-row">
+      <a href="https://pub-f216bb7db82b4870ac8c4d4353c0e6cb.r2.dev/woundUpTrailer.mp4" download>Download the lossless file</a>
+      <span>— the file is large and needs a fast connection to stream smoothly.</span>
+    </div>
+    <div class="link-row">
+      <a href="https://drive.google.com/file/d/1MY23HsMWhsZHLIX92rilgBwe76LEtOwY/view?usp=drive_link" target="_blank" rel="noopener">Download the game</a>
+      <span>— hosted on Google Drive.</span>
+    </div>
   </div>
 
   <footer>
