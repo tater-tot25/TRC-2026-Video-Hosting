@@ -302,7 +302,7 @@
       illumination. This is partially because I need a little bit of noise to achieve a specific look. The renderer's style is based
       off of 90s pre-rendered video games (Think myst or og fallout characters). The framebuffer is compressed to 600 colors and
       dithered with a floyd-bayer matrix. I used OIDN primarily for realtime denoising, though there is also an option to use Optix
-      for Nvidia Cards. The result is a delightful 90s themed look with some impressive tech and materials to back it up.</p>
+      for Nvidia Cards. The result is a delightful 90s themed look with some impressive tech and materials to back it up. Scene loading and game scripting is done with unity, and we pull all the necessary material, mesh, and camera parameters from the scene, then our render gets sent to uniy's frame buffer at the end to try to keep it as separate as possible. Video edited with clipchamp.</p>
     </div>
   </section>
 
