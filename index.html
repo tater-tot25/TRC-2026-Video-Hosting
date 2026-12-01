@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +29,7 @@
   }
 
   main {
-    max-width: 1100px;
+    max-width: 1300px;
     margin: 0 auto;
     padding: 5rem 2rem 6rem;
   }
@@ -67,6 +68,30 @@
     letter-spacing: 0.04em;
   }
 
+  .showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  .main-content {
+    min-width: 0;
+  }
+
+  .thumbnail-image {
+    margin: 0;
+    padding: 0;
+  }
+
+  .thumbnail-image img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+  }
+
   .video-container {
     overflow: hidden;
     width: 100%;
@@ -82,35 +107,6 @@
     width: 100%;
     height: 100%;
     border: 0;
-  }
-
-  .gameplay-image {
-    margin: 2rem 0 0;
-    padding: 0;
-  }
-
-  .gameplay-image img {
-    display: block;
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--line);
-    border-radius: 4px;
-  }
-
-  .gameplay-image figcaption {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.8rem 0;
-    color: var(--muted);
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-
-  .gameplay-image figcaption span:first-child {
-    color: var(--accent);
-    font-weight: 650;
   }
 
   .content {
@@ -189,9 +185,17 @@
     text-transform: uppercase;
   }
 
-  @media (max-width: 650px) {
+  @media (max-width: 750px) {
     main {
       padding: 3rem 1.25rem 4rem;
+    }
+
+    .showcase {
+      grid-template-columns: 1fr;
+    }
+
+    .thumbnail-image {
+      max-width: 400px;
     }
 
     .content {
@@ -223,44 +227,48 @@
 <body>
 <main>
 
-  <div class="eyebrow">TRC 2026 · Submission</div>
+  <div class="showcase">
 
-  <h1>TRC 2026<br>Test Video</h1>
+    <div class="main-content">
 
-  <p class="subtitle">Andrew Tate &nbsp; / &nbsp; University of Utah</p>
+      <div class="eyebrow">TRC 2026 · Submission</div>
 
-  <div class="video-container">
-    <iframe
-      src="https://www.youtube.com/embed/sL7RNUSgofg"
-      title="TRC 2026 Test Video"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
+      <h1>TRC 2026<br>Test Video</h1>
+
+      <p class="subtitle">Andrew Tate &nbsp; / &nbsp; University of Utah</p>
+
+      <div class="video-container">
+        <iframe
+          src="https://www.youtube.com/embed/sL7RNUSgofg"
+          title="TRC 2026 Test Video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
+        </iframe>
+      </div>
+
+    </div>
+
+    <figure class="thumbnail-image">
+      <img
+        src="thumbnail.png"
+        alt="Game thumbnail">
+    </figure>
+
   </div>
-
-  <figure class="thumbnail-image">
-    <img
-      src="thumbnail.png"
-      alt="Thumbnail"
-    >
-    <figcaption>
-      <span>Thumbnail</span>
-    </figcaption>
-  </figure>
 
   <section class="content">
     <div class="section-label">About the project</div>
 
     <div class="description">
       <p>My submission this year is a whole video game, where you play as a walking teapot trying to get to the top
-      of a platforming section with your friends. The game is built on a almost entirely custom rendering pipeline, the 
+      of a platforming section with your friends. The game is built on a almost entirely custom rendering pipeline, the
       exception being that I am using dx12 for BLAS and TLAS construction and ray query. Some highlights from the renderer
-      include the material model which is  aCook–Torrance BRDF with GGX microfacet sampling, metallic and roughness controls, 
-      Fresnel reflections, and normal mapping. It also has thin film in the form of a Spectral approximation of interference effects for materials 
+      include the material model which is a Cook–Torrance BRDF with GGX microfacet sampling, metallic and roughness controls,
+      Fresnel reflections, and normal mapping. It also has thin film in the form of a Spectral approximation of interference effects for materials
       such as soap bubbles, with adjustable film thickness, IOR, and masking. This isn't pathtraced, it is raytraced with monte carlo global
       illumination. This is partially because I need a little bit of noise to achieve a specific look. The renderer's style is based
-      off of 90s pre-rendered video games (Think myst or og fallout characters). The framebuffer is compressed to 600 colors and 
+      off of 90s pre-rendered video games (Think myst or og fallout characters). The framebuffer is compressed to 600 colors and
       dithered with a floyd-bayer matrix. I used OIDN primarily for realtime denoising, though there is also an option to use Optix
       for Nvidia Cards. The result is a delightful 90s themed look with some impressive tech and materials to back it up.</p>
     </div>
