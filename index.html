@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -106,11 +105,12 @@
     box-shadow: 0 25px 80px rgba(0, 0, 0, 0.3);
   }
 
-  .video-container iframe {
+  .video-container video {
     display: block;
     width: 100%;
     height: 100%;
-    border: 0;
+    object-fit: contain;
+    background: #000;
   }
 
   .content {
@@ -271,13 +271,11 @@
   </div>
 
   <div class="video-container">
-    <iframe
-      src="https://www.youtube.com/embed/sL7RNUSgofg"
-      title="TRC 2026 Test Video"
-      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-      referrerpolicy="strict-origin-when-cross-origin"
-      allowfullscreen>
-    </iframe>
+    <!-- Replace VIDEO_URL_HERE with your R2 link to the .mp4 (also in the download link below) -->
+    <video controls preload="metadata" playsinline>
+      <source src="VIDEO_URL_HERE" type="video/mp4">
+      Your browser can't play this video. Use the download link below.
+    </video>
   </div>
 
   <section class="content">
